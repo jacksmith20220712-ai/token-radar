@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="radar-dot" aria-hidden="true"></span>
+    <div>
+      <div class="brand-name">TOKEN RADAR</div>
+      <div class="brand-sub">Pre-token protocols, ranked by what a launch would be worth</div>
+    </div>
+  </div>
+  <div class="top-meta" id="top-meta"></div>
+</header>
+
+<main class="shell">
+  <noscript><p class="noscript">Token Radar renders from its data file with JavaScript. Enable JavaScript to use the board, the filters and the detail views.</p></noscript>
+  <section class="hero">
+    <div>
+      <h1>The protocols still to launch, in launch order</h1>
+      <p id="hero-lede"></p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="controls" aria-label="Board controls">
+    <div class="field">
+      <label for="q">Search</label>
+      <input type="search" id="q" placeholder="Name, slug, category or chain" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category"></select>
+    </div>
+    <div class="field">
+      <label for="chain">Chain</label>
+      <select id="chain"></select>
+    </div>
+    <div class="field">
+      <label for="min-tvl">TVL at least</label>
+      <select id="min-tvl">
+        <option value="0">Any TVL</option>
+        <option value="50000000">$50M</option>
+        <option value="100000000">$100M</option>
+        <option value="500000000">$500M</option>
+        <option value="1000000000">$1B</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age with no token</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <span class="count" id="count"></span>
+  </section>
+
+  <nav class="tabs" aria-label="Views">
+    <button type="button" id="tab-board" aria-pressed="true">Pre-token board</button>
+    <button type="button" id="tab-live" aria-pressed="false">Already trading</button>
+    <button type="button" id="tab-model" aria-pressed="false">How the model works</button>
+  </nav>
+
+  <section id="view-board" aria-label="Ranked board"></section>
+  <section id="view-live" aria-label="Live-token protocols" hidden></section>
+  <section id="view-model" aria-label="Model methodology" hidden></section>
+  <section id="view-detail" aria-label="Protocol detail" hidden></section>
+
+  <footer class="foot">
+    <p>Implied value is a model built from the snapshot's own figures — TVL, seven-day growth, age with no token on record, and chain breadth — not a price and not a prediction that a token will launch. A protocol is listed as recording no token when its DefiLlama record carries none; that record is not proof it has none.</p>
+    <p id="foot-source"></p>
+  </footer>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
